@@ -1,0 +1,405 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!70!black,
+  citecolor=blue!70!black,
+  urlcolor=blue!60!black
+}
+
+\pagestyle{fancy}
+\fancyhead[L]{\small\textit{SGA in the Age of LLMs}}
+\fancyhead[R]{\small\textit{Curiosities}}
+\fancyfoot[C]{\thepage}
+
+\title{\vspace{-1cm}\textbf{Why Hasn't an LLM Translated SGA Yet?}\\[8pt]
+\large On the feasibility of translating, retypesetting,\\
+and formally verifying Grothendieck's seminars in 2026}
+\author{}
+\date{March 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{quote}
+\small\textit{Most of modern algebraic geometry lives in EGA and SGA.
+These are in French, and SGA is typeset so horribly it makes your eyes
+bleed. Learning French and working through the originals is a rite of
+passage---but come on, talk about a cycle of abuse. Surely in 2026 an
+LLM could download SGA, translate it, typeset it in beautiful modern
+\LaTeX, and then Lean-verify it? Right?}
+\end{quote}
+
+\vspace{0.3cm}
+
+The short answer: steps 1--3 are closer than you'd think. Step 4 is
+hilariously far away. Let's be precise.
+
+\section{What are EGA and SGA?}
+
+\textbf{EGA} (\textit{\'El\'ements de g\'eom\'etrie alg\'ebrique}) is the
+foundational treatise by Grothendieck and Dieudonn\'e, published in
+\textit{Publications Math\'ematiques de l'IH\'ES} between 1960 and 1967.
+It was intended to be the definitive reference for scheme theory and was
+planned to run to thirteen chapters. Only four were completed (EGA~I--IV),
+totalling roughly 1,500 dense pages. EGA~IV alone has four parts.
+
+\textbf{SGA} (\textit{S\'eminaire de G\'eom\'etrie Alg\'ebrique du Bois
+Marie}) is the series of research seminars conducted by Grothendieck and
+collaborators at the IH\'ES between 1960 and 1969. Published mostly in
+Springer's Lecture Notes in Mathematics series, SGA runs to approximately
+5,000--6,000 pages across the following volumes:
+
+\begin{center}
+\small
+\begin{tabular}{llll}
+\toprule
+\textbf{Volume} & \textbf{Subject} & \textbf{Year} & \textbf{LNM} \\
+\midrule
+SGA 1 & \'Etale coverings, fundamental group & 1960--61 & 224 \\
+SGA 2 & Local cohomology, Lefschetz theorems & 1962 & --- \\
+SGA 3 & Group schemes (3 tomes) & 1962--64 & 151--153 \\
+SGA 4 & Topos theory, \'etale cohomology (3 tomes) & 1963--64 & 269, 270, 305 \\
+SGA 4\textonehalf & \'Etale cohomology (Deligne) & 1977 & 569 \\
+SGA 5 & $\ell$-adic cohomology, $L$-functions & 1965--66 & 589 \\
+SGA 6 & Intersection theory, Riemann--Roch & 1966--67 & 225 \\
+SGA 7 & Monodromy (2 tomes) & 1967--69 & 288, 340 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Together, EGA and SGA form the technical foundation of modern algebraic
+geometry. Nearly everything in the field---from the proof of the Weil
+conjectures to the Langlands program to modern moduli theory---traces back
+to these texts.
+
+The problem is that they are in French, much of SGA is typeset on what
+appears to be a mimeograph machine operated by a drunk, and the sheer
+volume is staggering.
+
+\section{Step 1: Download. Status: Done.}
+
+This is the easy part, and it's been done since the early 2000s.
+
+\textbf{EGA} is freely available as scanned PDFs on
+\textbf{Numdam}\footnote{\url{https://numdam.org}} (the French
+mathematics digitisation project). All four parts of EGA plus the
+preliminary ``Chapter~0'' material are there.
+
+\textbf{SGA} was scanned by Frank Calegari, Jim Borger, and William Stein
+in the early 2000s. The scans are hosted at multiple
+locations\footnote{\url{https://wstein.org/sga/}}\textsuperscript{,}\footnote{%
+\url{https://library.slmath.org/nonmsri/sga/}} in PDF, PS, and DjVu
+formats. Antoine Chambert-Loir created PDF versions from the scans; Andrew
+Archibald made the DjVu conversions.
+
+There is one historical complication. In January 2010, Grothendieck wrote a
+\textit{D\'eclaration d'intention de non-publication} to Luc Illusie,
+demanding that all reproduction of his works cease. The Grothendieck
+Circle\footnote{Originally maintained by Leila Schneps at IMJ-PRG, Paris.}
+took down its materials. After Grothendieck's death on November~13, 2014,
+the materials were gradually restored.
+
+\section{Step 2: Retypeset. Status: Mostly done.}
+
+This is where the community has done heroic work, largely by volunteer
+effort:
+
+\begin{center}
+\small
+\begin{tabular}{lccl}
+\toprule
+\textbf{Volume} & \textbf{Retypeset?} & \textbf{Year} & \textbf{By whom} \\
+\midrule
+SGA 1 & Yes & 2002 & Bas Edixhoven + volunteers \\
+SGA 2 & Yes & 2005 & Yves Laszlo; published by SMF \\
+SGA 3 & Yes & ongoing & Philippe Gille \& Patrick Polo \\
+SGA 4 & Yes & --- & Yves Laszlo \\
+SGA 4\textonehalf & Yes & 2022 & NomiL (GitHub) \\
+SGA 5 & \textbf{No} & --- & scans only \\
+SGA 6 & \textbf{No} & --- & scans only \\
+SGA 7 & \textbf{No} & --- & scans only \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+SGA~1 was the first, coordinated by Bas Edixhoven (then at Rennes, now
+Leiden) and posted to the arXiv as
+\texttt{math/0206203}\footnote{\url{https://arxiv.org/abs/math/0206203}}
+in June 2002. Dozens of volunteers did the \LaTeX{}2e typesetting; Michele
+Raynaud gave permission. SGA~2 followed in 2005
+(\texttt{math/0511279}\footnote{\url{https://arxiv.org/abs/math/0511279}}),
+coordinated by Yves Laszlo and published by the Soci\'et\'e
+Math\'ematique de France. SGA~3 was retypeset by Philippe Gille and
+Patrick Polo, with corrections updated as recently as October
+2024\footnote{\url{https://webusers.imj-prg.fr/~patrick.polo/SGA3/}}.
+SGA~4\textonehalf{} is on
+GitHub\footnote{\url{https://github.com/NomiL/sga4.5}}.
+
+\textbf{The gap}: SGA~5, 6, and 7 remain as scans only. Together these
+are roughly 1,500--2,000 pages. Based on the SGA~1 experience (dozens of
+volunteers, approximately two years), completing them would require a
+coordinated project of 3--5 years.
+
+\textbf{For EGA}: The retypesetting is being done simultaneously with the
+English translation (see below). The original French is on Numdam as
+scanned PDFs.
+
+An aggregate repository of all available typeset
+PDFs exists at
+\texttt{github.com/zmwangx/Typeset-EGA-SGA}\footnote{%
+\url{https://github.com/zmwangx/Typeset-EGA-SGA}}.
+
+\section{Step 3: Translate. Status: In progress, slowly.}
+
+\subsection*{EGA translation}
+
+The primary effort is by \textbf{Ryan Keleti} and \textbf{Tim Hosgood},
+hosted at
+\texttt{github.com/ryankeleti/ega}\footnote{\url{https://github.com/ryankeleti/ega}}
+(9 contributors). As of late 2025:
+
+\begin{center}
+\begin{tabular}{lrl}
+\toprule
+\textbf{Volume} & \textbf{Progress} & \textbf{Status} \\
+\midrule
+EGA I & 136/136 pages & Complete \\
+EGA II & 205/205 pages & Complete \\
+EGA III & 20/160 pages & $\sim$12\% \\
+EGA IV & 53/825 pages & $\sim$6\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+EGA~I and II are fully translated and proofread. EGA~III and IV---which
+together are over five times the length of I and II combined---are barely
+started.
+
+\subsection*{SGA translation}
+
+There is \textbf{no complete English translation of any SGA volume}. Tim
+Hosgood\footnote{\url{https://thosgood.net/translations/}} has partial
+translations of SGA~1 (Introduction and ``\'Etale morphisms'' complete;
+``Smooth morphisms'' in progress) and SGA~6 (several sections). He has
+stated this is a long-term project.
+
+Hosgood has also completed a first draft of FGA (\textit{Fondements de la
+G\'eom\'etrie Alg\'ebrique}) and translated numerous individual articles
+by Grothendieck, Deligne, Borel, and Serre.
+
+\subsection*{Could an LLM do this?}
+
+Honestly? For the \emph{translation} step, an LLM could do the bulk of
+the work \emph{today}. Mathematical French has a relatively small
+specialised vocabulary (\textit{faisceau} = sheaf, \textit{sch\'ema} =
+scheme, \textit{morphisme lisse} = smooth morphism, etc.), and the grammar
+of mathematical exposition is highly stereotyped. An LLM given the
+\LaTeX{} source of the retypeset SGA volumes could produce a reasonable
+first-draft translation in hours rather than years.
+
+The catch is \textbf{proofreading}. Mathematical translation requires
+someone who understands the mathematics to verify that the translation
+preserves meaning exactly. Subtle errors---a misplaced quantifier, a
+translated term that means something slightly different in English
+convention---can be catastrophic. This is where the human bottleneck
+remains.
+
+But as a workflow---LLM produces draft, human expert reviews---this could
+accelerate the translation by an order of magnitude. The fact that this
+hasn't happened yet is more a matter of community coordination than
+technical feasibility.
+
+\section{Step 4: Lean-verify. Status: LOL.}
+
+Here is where reality intrudes.
+
+\subsection*{What mathlib has today}
+
+The Lean 4 mathematics library (\texttt{mathlib}) does contain the
+definition of a scheme\footnote{%
+\texttt{Mathlib.AlgebraicGeometry.Scheme}} --- a locally ringed space
+locally isomorphic to $\operatorname{Spec} R$ for commutative rings $R$.
+More specifically, mathlib has:
+
+\begin{itemize}[nosep]
+\item The prime spectrum, Zariski topology, and structure sheaf
+\item Locally ringed spaces and the $\operatorname{Spec}$ functor
+\item The $\Gamma$--$\operatorname{Spec}$ adjunction
+\item Gluing of schemes and fibre products
+\item Morphism properties: separated, proper, quasi-compact,
+      quasi-separated, open/closed immersions
+\item The $\operatorname{Proj}$ construction (Jujian Zhang, ITP 2023)
+\item The valuative criterion for separatedness/properness
+\item The Nullstellensatz
+\end{itemize}
+
+This is impressive! It is also approximately \textbf{5--15\% of EGA~I}.
+
+\subsection*{What mathlib does \emph{not} have}
+
+\begin{itemize}[nosep]
+\item Sheaf cohomology (the central tool of SGA)
+\item Derived categories (Joel Riou formalised the definition in 2025,
+      but derived functors and spectral sequences remain)
+\item \'Etale morphisms (the subject of SGA~1)
+\item \'Etale cohomology (SGA~4, 4\textonehalf, 5)
+\item Group schemes beyond the most basic setup (SGA~3)
+\item Intersection theory (SGA~6)
+\item The six-functor formalism
+\item $\ell$-adic sheaves
+\item Anything resembling the Riemann--Roch theorem for schemes
+\end{itemize}
+
+\subsection*{The honest assessment}
+
+The distance from current mathlib to a formal verification of SGA is not a
+gap---it is a chasm. Some comparisons to calibrate:
+
+\textbf{Kevin Buzzard's Fermat's Last Theorem
+project}\footnote{\url{https://github.com/ImperialCollegeLondon/FLT}} at
+Imperial College London is an ongoing multi-author effort to formalise FLT
+in Lean~4, funded by EPSRC through 2029. As of February 2026: 1,510
+commits, 62 contributors, 36 releases. They have formalised FLT for
+regular primes (arXiv:2410.01466). The full proof remains years away, and
+FLT uses only a fraction of the machinery in SGA.
+
+\textbf{Buzzard's group} found a small error in the Stacks Project proof
+that $\operatorname{Proj}$ is separated and proper while formalising it at
+a 2024 Durham workshop. This is the kind of thing formalisation is
+genuinely good at. But it also illustrates the pace: a dedicated workshop
+to formalise one result.
+
+\textbf{Schemes in Isabelle/HOL}: Anthony Bordg, Lawrence Paulson, and
+Wenda Li formalised the definition of schemes in Isabelle (published in
+\textit{Experimental Mathematics}, 2022), demonstrating that dependent
+types are not even necessary. But again---just the definition.
+
+A complete formal verification of SGA would require on the order of
+\textbf{20--50 person-years} of expert effort, spread over 10--20 calendar
+years, assuming continued improvements in proof assistant tooling and
+AI-assisted formalisation.
+
+\section{The Stacks Project: The real modern replacement}
+
+In practice, the role of ``modern, readable, freely available EGA/SGA'' is
+increasingly played by the \textbf{Stacks
+Project}\footnote{\url{https://stacks.math.columbia.edu}}, maintained by
+Aise Johan de~Jong at Columbia University since approximately 2005.
+
+The numbers are staggering:
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+\textbf{Metric} & \textbf{Count} \\
+\midrule
+Tags & 21,394 \\
+Lemmas & 12,551 \\
+Definitions & 1,717 \\
+Theorems & 214 \\
+Sections & 3,292 \\
+Chapters & 116 \\
+Pages & $\sim$7,641 \\
+Lines of \LaTeX{} & $\sim$765,808 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The Stacks Project covers commutative algebra, schemes, algebraic spaces,
+and algebraic stacks at a level of generality comparable to (and in many
+areas exceeding) EGA. It is written in English, typeset in modern \LaTeX{},
+freely available under the GFDL, has a tag system for stable referencing,
+and accepts community contributions.
+
+If one wanted to formalise algebraic geometry in Lean, the Stacks Project
+would arguably be a better target than SGA itself---it is more systematic,
+more self-contained, written in a style closer to how formalisers think,
+and already has the infrastructure for tracking dependencies between
+results.
+
+\section{So what should actually happen?}
+
+Here is what seems both desirable and feasible in the near term:
+
+\begin{enumerate}
+\item \textbf{LLM-assisted translation of the retypeset SGA volumes.}
+SGA~1--4\textonehalf{} are already in \LaTeX{}. An LLM could produce
+first-draft English translations of all of them in a matter of days.
+Expert review would still take months, but the rate-limiting step moves
+from ``finding people who can translate mathematical French'' to ``finding
+people who can proofread the mathematics.'' The latter is a much larger
+pool.
+
+\item \textbf{Retypeset SGA~5, 6, 7.} This is pure labour. An LLM with
+good OCR on the scans could accelerate this significantly, though
+hand-drawn commutative diagrams would still need human attention.
+
+\item \textbf{Continue formalising algebraic geometry in mathlib}, with
+the Stacks Project as the reference rather than EGA/SGA directly. The
+Stacks Project's tag system is essentially a dependency graph---exactly
+what a formalisation project needs.
+
+\item \textbf{Don't wait for step 4 to do steps 1--3.} The translation
+and typesetting have independent value. Thousands of mathematicians
+worldwide would benefit from a readable English SGA even without formal
+verification.
+\end{enumerate}
+
+\section{Coda: The cycle of abuse}
+
+There is something perverse about the current situation. Grothendieck's
+work is the foundation of a vast edifice of modern mathematics. It was
+written in French, in the 1960s, typeset on equipment that would embarrass
+a church newsletter. The mathematical community has known for decades that
+this is a barrier. Yet the translation and retypesetting efforts have been
+carried out almost entirely by volunteers, with minimal institutional
+support, over the course of twenty-five years---and they are still not
+complete.
+
+Meanwhile, we have AI systems that can translate natural language with
+remarkable fluency, OCR systems that can read degraded typewritten text,
+and \LaTeX{} compilers that can produce beautiful output. The tools exist.
+What is missing is the coordinated will to use them.
+
+Formally verifying SGA in Lean is a dream for another decade. But
+translating and beautifully typesetting it? That could be done in a year
+with modest funding and a small team augmented by LLMs. The fact that it
+hasn't been done says more about the sociology of mathematics than about
+the state of technology.
+
+Every graduate student who has squinted at a mimeographed page of SGA~7
+trying to distinguish a $\xi$ from a $\zeta$ in a smudged photocopy
+deserves better.
+
+\vfill
+
+\subsection*{Key links}
+
+\small
+\begin{itemize}[nosep]
+\item Numdam (EGA scans): \url{https://numdam.org}
+\item SGA scans (Stein mirror): \url{https://wstein.org/sga/}
+\item SGA 1 retypeset: \url{https://arxiv.org/abs/math/0206203}
+\item SGA 2 retypeset: \url{https://arxiv.org/abs/math/0511279}
+\item SGA 3 retypeset: \url{https://webusers.imj-prg.fr/~patrick.polo/SGA3/}
+\item SGA 4\textonehalf{} retypeset: \url{https://github.com/NomiL/sga4.5}
+\item EGA English translation: \url{https://github.com/ryankeleti/ega}
+\item Tim Hosgood's translations: \url{https://thosgood.net/translations/}
+\item Stacks Project: \url{https://stacks.math.columbia.edu}
+\item Mathlib algebraic geometry: \url{https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Scheme.html}
+\item Buzzard FLT project: \url{https://github.com/ImperialCollegeLondon/FLT}
+\item Typeset EGA/SGA aggregate: \url{https://github.com/zmwangx/Typeset-EGA-SGA}
+\end{itemize}
+
+\end{document}
