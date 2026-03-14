@@ -1,0 +1,497 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{graphicx}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!70!black,
+  citecolor=blue!70!black,
+  urlcolor=blue!60!black
+}
+
+\pagestyle{fancy}
+\fancyhead[L]{\small\textit{The Thin Film ODE}}
+\fancyhead[R]{\small\textit{An Exactly Solvable Equation Whose Solution Is Useless}}
+\fancyfoot[C]{\thepage}
+
+\title{\vspace{-1cm}\textbf{An Exactly Solvable Differential Equation \\[4pt]
+Whose Solution Is So Implicit It Is Useless}\\[12pt]
+\large The story of $y^2 y''' = -\tfrac{1}{3}$, thin films, Airy functions,\\
+and a forgotten book by Sachdev}
+\author{}
+\date{March 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{quote}
+\small\textit{In the late 1990s I found an obscure book on nonlinear ODEs by an Indian
+applied mathematician named P.\,L.\ Sachdev, published by Marcel Dekker in
+1991. On page 66 there was a section whose title I half-remembered for
+nearly thirty years: something about an exactly solvable differential
+equation whose answer is so implicit as to be useless. The equation was
+$y^2 y''' = -\tfrac{1}{3}$. This is that equation's story.}
+\end{quote}
+
+\section{The equation}
+
+Consider the third-order nonlinear ODE
+\begin{equation}\label{eq:main}
+  y^2\, y''' = -\frac{1}{3}\,,
+\end{equation}
+or equivalently
+\begin{equation}\label{eq:canonical}
+  y''' = -\frac{1}{3y^2}\,.
+\end{equation}
+This is an autonomous equation (the independent variable $x$ does not
+appear explicitly), which is the first hint that order-reduction tricks
+might work. The constant $-\tfrac{1}{3}$ is not arbitrary---it comes
+directly from the physics of viscous flow, as we shall see.
+
+Equation~\eqref{eq:main} belongs to the family of third-order
+Emden--Fowler equations $y''' = A y^n$, here with $n = -2$. For generic
+$n$ these equations are not solvable in closed form. For $n = -2$,
+something remarkable happens: a chain of substitutions linearises the
+equation into the \emph{Airy equation}, whose solutions are the classical
+Airy functions $\mathrm{Ai}$ and $\mathrm{Bi}$. But the resulting
+expression for $y(x)$ is so layered in implicit inversions that it is, for
+all practical purposes, useless as a formula.
+
+Sachdev~\cite{Sachdev1991} presented this on page~66 of his book, referencing
+the reduction-of-order techniques from Bender and Orszag~\cite{BenderOrszag}.
+The equation itself, however, has deep roots in fluid mechanics.
+
+\section{Where the $\tfrac{1}{3}$ comes from: Lubrication theory}
+
+The equation arises from the \textbf{thin-film equation}, a fourth-order
+degenerate parabolic PDE governing the thickness $h(x,t)$ of a thin
+viscous film on a solid substrate.
+
+Start with the Stokes equation in the lubrication (long-wave)
+approximation for a thin layer of viscous fluid:
+\[
+  \mu\, \frac{\partial^2 u}{\partial z^2} = \frac{\partial p}{\partial x}\,,
+\]
+where $u$ is the horizontal velocity, $z$ is the coordinate normal to the
+substrate, $\mu$ is the dynamic viscosity, and $p$ is the pressure. With a
+no-slip condition $u=0$ at $z=0$ and zero shear stress at the free surface
+$z=h$, integrating twice gives the parabolic velocity profile
+\[
+  u(z) = \frac{1}{2\mu}\,\frac{\partial p}{\partial x}\bigl(z^2 - 2hz\bigr).
+\]
+Now integrate over the film thickness to get the volumetric flux per unit
+width:
+\[
+  Q = \int_0^h u\, dz
+    = \frac{1}{2\mu}\,\frac{\partial p}{\partial x}\int_0^h (z^2 - 2hz)\, dz
+    = -\frac{h^3}{3\mu}\,\frac{\partial p}{\partial x}\,.
+\]
+\textbf{The factor of $\tfrac{1}{3}$ comes from evaluating the definite
+integral} $\int_0^h(z^2 - 2hz)\,dz = -h^3/3$. It is a direct consequence
+of the parabolic velocity profile forced by the no-slip and stress-free
+boundary conditions. There is nothing deep about it; it is simply a
+computation. But it propagates through everything that follows.
+
+For a surface-tension-dominated film, the pressure is the capillary
+pressure $p = -\gamma\, h_{xx}$ (linearised curvature), where $\gamma$ is
+the surface tension. Substituting into the flux and applying mass
+conservation $h_t + Q_x = 0$ yields the \textbf{thin-film equation}:
+\begin{equation}\label{eq:thinfilm}
+  h_t + \frac{\gamma}{3\mu}\bigl(h^3\, h_{xxx}\bigr)_x = 0\,.
+\end{equation}
+In dimensionless form this is often written simply as $h_t + (h^3
+h_{xxx})_x = 0$.
+
+\section{From PDE to ODE: The contact line problem}
+
+The connection to \eqref{eq:main} comes from the \textbf{moving contact
+line problem}: when a viscous droplet spreads on a surface, the edge of the
+drop (the ``contact line'') advances with some speed $U$. Near this moving
+edge, one seeks a traveling-wave solution $h(x,t) = H(\xi)$ with $\xi = x
+- Ut$.
+
+Substituting into \eqref{eq:thinfilm} and integrating once (using the
+boundary condition that $H$ and its derivatives vanish at the contact line)
+gives
+\[
+  H^3 H''' = 3\,\mathrm{Ca}\cdot H + C\,,
+\]
+where $\mathrm{Ca} = \mu U/\gamma$ is the \textbf{capillary number} and
+$C$ is an integration constant. In the ``inner region'' very close to the
+contact line, where $H$ is small, the dominant balance (with $C=0$) gives
+\[
+  H^2 H''' = 3\,\mathrm{Ca}\,.
+\]
+Rescaling to absorb the factor of $3\,\mathrm{Ca}$ into the independent
+variable yields the canonical form $y''' = y^{-2}$, or with a different
+sign/normalisation convention, our equation $y^2 y''' = -\tfrac{1}{3}$.
+
+\section{The solution: A chain of beautiful substitutions}
+
+Here is the chain of reductions that takes \eqref{eq:canonical} to the
+Airy equation.
+
+\subsection*{Step 1: Reduce order (autonomous structure)}
+
+Since $x$ does not appear in $y''' = -1/(3y^2)$, we introduce $p = y'$
+and treat $y$ as the independent variable. Then
+\begin{align}
+  y'' &= p\,\frac{dp}{dy}\,, \label{eq:step1a}\\[4pt]
+  y''' &= p\,\frac{d}{dy}\!\left(p\,\frac{dp}{dy}\right). \label{eq:step1b}
+\end{align}
+Substituting \eqref{eq:step1b} into \eqref{eq:canonical} gives a
+\textbf{second-order} ODE for $p(y)$.
+
+This is the standard Bender--Orszag move for autonomous equations---the
+very technique Sachdev references on page~66.
+
+\subsection*{Step 2: A power-type substitution}
+
+The key insight (and the part that feels like a magic trick) is to apply a
+reciprocal-power substitution related to $w = y^{-2}$, or equivalently $y
+= w^{-1/2}$. Working through the chain rule (which is the tedious part
+that fills half a page of computation), the second-order nonlinear ODE for
+$p(y)$ transforms into a \textbf{linear} equation.
+
+\subsection*{Step 3: The Airy equation}
+
+After the substitution and appropriate rescaling of the independent
+variable, the equation becomes
+\begin{equation}\label{eq:airy}
+  \frac{d^2 W}{ds^2} - s\, W = 0\,,
+\end{equation}
+which is the \textbf{Airy equation}. Its general solution is
+\[
+  W(s) = C_1\,\mathrm{Ai}(s) + C_2\,\mathrm{Bi}(s)\,,
+\]
+where $\mathrm{Ai}$ and $\mathrm{Bi}$ are the Airy functions of the first
+and second kind.
+
+\subsection*{Step 4: Unwind everything}
+
+Now one must reverse all the substitutions: express $y$ in terms of $W$,
+express $x$ in terms of $s$ (via an integral), and account for the three
+constants of integration ($C_1$, $C_2$, and a translation in $x$). The
+result is a \textbf{parametric solution}: both $x$ and $y$ are given as
+functions of the parameter $s$, with $y$ involving expressions like
+$[C_1\,\mathrm{Ai}(s) + C_2\,\mathrm{Bi}(s)]^{-2}$ composed with further
+integrations.
+
+The general solution is exact. It is also \textbf{spectacularly implicit}.
+To get $y$ as a function of $x$, you would need to invert a function
+defined by integrals of ratios of Airy functions. This is not something
+that simplifies to a closed-form expression. You cannot plot $y(x)$
+from the formula without numerical evaluation at every step.
+
+Hence Sachdev's memorable assessment: an exactly solvable equation whose
+answer is so implicit it is useless.
+
+\section{The physical literature: A timeline}
+
+The equation sits at the intersection of several major threads in fluid
+mechanics and applied mathematics. Here are the key contributions in
+chronological order.
+
+\subsection{Hoffman (1975): Experimental measurements}
+
+R.\,L.\ Hoffman~\cite{Hoffman1975} performed the first systematic
+measurements of the dynamic contact angle as a function of capillary
+number for liquid--gas systems advancing in capillary tubes. His data
+showed a universal relationship between the apparent contact angle and the
+speed of the contact line.
+
+\subsection{Voinov (1976): The hydrodynamic theory}
+
+O.\,V.\ Voinov~\cite{Voinov1976} was the first to derive, from
+hydrodynamic theory, the velocity-dependent relationship for the apparent
+dynamic contact angle. By solving the lubrication equation for the
+interface shape near a moving contact line, he obtained
+\begin{equation}\label{eq:voinov}
+  \theta_{\mathrm{app}}^3 = \theta_{\mathrm{micro}}^3
+  + 9\,\mathrm{Ca}\,\ln\!\left(\frac{L}{\ell}\right),
+\end{equation}
+where $\theta_{\mathrm{app}}$ is the macroscopic apparent angle,
+$\theta_{\mathrm{micro}}$ is the microscopic angle,
+$L$ is the macroscopic length scale, and $\ell$ is the microscopic cutoff
+(slip length). The logarithmic factor reflects the fact that viscous
+bending of the interface accumulates over many decades of length scale.
+
+\subsection{Greenspan (1978): Droplet spreading}
+
+H.\,P.\ Greenspan~\cite{Greenspan1978} developed an early theoretical
+model for the motion of a small viscous droplet that wets a surface, based
+on the lubrication equations. This was one of the first to connect the
+thin-film PDE to the dynamics of spreading drops.
+
+\subsection{Tanner (1979): The spreading law}
+
+L.\,H.\ Tanner~\cite{Tanner1979} performed careful experiments on
+silicone oil drops spreading on horizontal glass surfaces and observed the
+power law
+\[
+  R(t) \sim t^{1/10}\,,
+\]
+where $R(t)$ is the drop radius. Equivalently, the dynamic contact angle
+$\theta_d$ scales as $\theta_d \sim t^{-3/10}$, which implies
+\textbf{Tanner's Law}:
+\[
+  \theta_d^3 \sim U\,,
+\]
+where $U = dR/dt$ is the contact-line speed. The cubic dependence of the
+apparent contact angle on velocity is the hallmark result. It is consistent
+with Voinov's earlier theoretical prediction~\eqref{eq:voinov} (for the
+case $\theta_{\mathrm{micro}} = 0$, complete wetting).
+
+\subsection{De Gennes (1985): The big picture}
+
+P.-G.\ de~Gennes~\cite{deGennes1985} wrote a landmark review connecting
+wetting physics to statistical physics, van der Waals forces, and fluid
+dynamics. He introduced the concept of a \textbf{precursor film} that
+extends ahead of the apparent contact line, clarified the role of
+\textbf{disjoining pressure} in the spreading dynamics, and provided the
+framework that established Tanner's law as a natural consequence of the
+balance between capillary driving forces and viscous dissipation.
+
+\subsection{Cox (1986): Matched asymptotics}
+
+R.\,G.\ Cox~\cite{Cox1986} extended Voinov's analysis using matched
+asymptotic expansions, treating the inner region (near the contact line),
+intermediate region, and outer region (the bulk drop) separately. For the
+case of negligible outer-fluid viscosity, Cox's result reduces to Voinov's
+formula. The combined result is known as the \textbf{Cox--Voinov law} (or
+Voinov--Cox--Tanner law).
+
+\subsection{Smyth and Hill (1988); Bernis and Friedman (1990)}
+
+Smyth and Hill~\cite{SmythHill1988} computed the first explicit
+self-similar source-type solutions to the thin-film equation. Bernis and
+Friedman~\cite{BernisFriedman1990} provided the foundational rigorous
+analysis---existence of weak solutions, non-negativity, and support
+propagation---for the class of higher-order degenerate parabolic equations
+that includes the thin-film equation.
+
+\subsection{Boatto, Kadanoff, and Olla (1993)}
+
+Boatto, Kadanoff, and Olla~\cite{BoattoKadanoffOlla1993} studied
+traveling-wave solutions to thin-film equations for different values of the
+mobility exponent $n$ in $h_t + (h^n h_{xxx})_x = 0$. The case $n=3$
+corresponds to the standard no-slip lubrication equation.
+
+\subsection{Duffy and Wilson (1997): The exact solution}
+
+B.\,R.\ Duffy and S.\,K.\ Wilson~\cite{DuffyWilson1997} studied the
+general solution of $y''' = y^{-2}$ and showed that it can be expressed in
+\textbf{parametric form involving Airy functions}. This is the paper that
+makes precise the ``chain of substitutions'' leading from the nonlinear
+third-order ODE to the linear Airy equation. They used the exact solution
+to solve a boundary-value problem relevant to Tanner's law for the shape
+of the film near a moving contact line.
+
+This is the mathematical heart of the story: the equation that Sachdev
+presented as a curiosity on page~66 was, six years later, solved exactly
+and applied to the central problem in wetting dynamics.
+
+\subsection{Oron, Davis, and Bankoff (1997)}
+
+Oron, Davis, and Bankoff~\cite{OronDavisBankoff1997} wrote the
+comprehensive review presenting the unified derivation of thin-film
+equations from the Navier--Stokes equations by asymptotic reduction,
+covering instabilities, rupture, and spreading.
+
+\subsection{Myers (1998); Bertozzi (1998)}
+
+Myers~\cite{Myers1998} reviewed thin-film models where surface tension
+is the driving mechanism, discussing how the steady-state equation reduces
+to the third-order ODE. Bertozzi~\cite{Bertozzi1998} wrote an accessible
+survey of the mathematics of moving contact lines in thin liquid films for
+the \textit{Notices of the AMS}.
+
+\subsection{Later developments (2004--2021)}
+
+Eggers and Stone~\cite{EggersStone2004} analysed the characteristic length
+scales in the contact-line problem, discussing $h''' = 3\,\mathrm{Ca}/h^2$
+in detail. Bonn \textit{et al.}~\cite{Bonn2009} and Craster and
+Matar~\cite{CrasterMatar2009} wrote the definitive later reviews of
+wetting dynamics and thin-film stability.
+
+On the rigorous mathematical side, Giacomelli, Gnann, and
+Otto~\cite{GiacomelliGnannOtto2016} performed rigorous asymptotic analysis
+of traveling-wave solutions to the thin-film equation, and Delgadino and
+Mellet~\cite{DelgadinoMellet2021} gave a rigorous derivation connecting
+the thin-film PDE directly to Tanner's law.
+
+\section{Sachdev, Bender \& Orszag, and a chain of rediscovery}
+
+P.\,L.\ Sachdev (1930--2009) was a professor at the Indian Institute of
+Science in Bangalore who spent his career on nonlinear waves, shock
+dynamics, and exact solutions of nonlinear differential equations. His
+1991 Marcel Dekker book~\cite{Sachdev1991} is a thick brownish hardback
+devoted to analytical techniques for nonlinear ODEs---transformations,
+phase plane analysis, singular point analysis, and above all, ad hoc
+substitution tricks.
+
+On page~66, Sachdev presents equation~\eqref{eq:main} and shows how the
+chain of substitutions reduces it to the Airy equation. He references
+Bender and Orszag~\cite{BenderOrszag} for the order-reduction technique
+for autonomous equations (the ``$p = y'$, treat $y$ as independent
+variable'' move), which appears in Chapter~1 of their classic text on
+asymptotic methods.
+
+The irony is rich. Bender and Orszag is one of the most celebrated
+textbooks in applied mathematics. Sachdev's book was never widely cited.
+Yet Sachdev, by presenting this equation as a curiosity---an exactly
+solvable ODE whose solution is too implicit to be useful---was pointing at
+an equation that sits at the heart of one of the most active areas of
+applied mathematics and fluid mechanics of the past fifty years. The thin
+film equation connects to Nobel-level physics (de~Gennes won the Nobel
+Prize in 1991, the same year Sachdev's book was published), to beautiful
+rigorous mathematics (Bertozzi, Otto), and to a problem---how a droplet
+spreads on a surface---that is as fundamental as it is visually simple.
+
+And the factor of $-\tfrac{1}{3}$? It is, in the end, just the integral of
+a parabola. But it is the right integral of the right parabola, and it
+makes the whole chain of substitutions work.
+
+\begin{thebibliography}{99}
+
+\bibitem{Sachdev1991}
+P.\,L.\ Sachdev,
+\textit{Nonlinear Ordinary Differential Equations and Their Applications},
+Marcel Dekker, New York, 1991.
+
+\bibitem{BenderOrszag}
+C.\,M.\ Bender and S.\,A.\ Orszag,
+\textit{Advanced Mathematical Methods for Scientists and Engineers:
+Asymptotic Methods and Perturbation Theory},
+McGraw-Hill, New York, 1978; reprinted by Springer, 1999.
+
+\bibitem{Hoffman1975}
+R.\,L.\ Hoffman,
+``A study of the advancing interface. I. Interface shape in liquid--gas
+systems,''
+\textit{Journal of Colloid and Interface Science},
+vol.~50, no.~2, pp.~228--241, 1975.
+
+\bibitem{Voinov1976}
+O.\,V.\ Voinov,
+``Hydrodynamics of wetting,''
+\textit{Fluid Dynamics} (translated from \textit{Izvestiya Akademii Nauk
+SSSR, Mekhanika Zhidkosti i Gaza}, No.~5, pp.~76--84, 1976),
+vol.~11, pp.~714--721, 1976.
+
+\bibitem{Greenspan1978}
+H.\,P.\ Greenspan,
+``On the motion of a small viscous droplet that wets a surface,''
+\textit{Journal of Fluid Mechanics},
+vol.~84, pp.~125--143, 1978.
+
+\bibitem{Tanner1979}
+L.\,H.\ Tanner,
+``The spreading of silicone oil drops on horizontal surfaces,''
+\textit{Journal of Physics D: Applied Physics},
+vol.~12, no.~9, pp.~1473--1484, 1979.
+
+\bibitem{deGennes1985}
+P.-G.\ de~Gennes,
+``Wetting: statics and dynamics,''
+\textit{Reviews of Modern Physics},
+vol.~57, no.~3, pp.~827--863, 1985.
+
+\bibitem{Cox1986}
+R.\,G.\ Cox,
+``The dynamics of the spreading of liquids on a solid surface. Part~1.
+Viscous flow,''
+\textit{Journal of Fluid Mechanics},
+vol.~168, pp.~169--194, 1986.
+
+\bibitem{SmythHill1988}
+N.\,F.\ Smyth and J.\,M.\ Hill,
+``High-order nonlinear diffusion,''
+\textit{IMA Journal of Applied Mathematics},
+vol.~40, no.~2, pp.~73--86, 1988.
+
+\bibitem{BernisFriedman1990}
+F.\ Bernis and A.\ Friedman,
+``Higher order nonlinear degenerate parabolic equations,''
+\textit{Journal of Differential Equations},
+vol.~83, no.~1, pp.~179--206, 1990.
+
+\bibitem{BoattoKadanoffOlla1993}
+S.\ Boatto, L.\,P.\ Kadanoff, and P.\ Olla,
+``Traveling-wave solutions to thin-film equations,''
+\textit{Physical Review E},
+vol.~48, no.~6, pp.~4423--4431, 1993.
+
+\bibitem{DuffyWilson1997}
+B.\,R.\ Duffy and S.\,K.\ Wilson,
+``A third-order differential equation arising in thin-film flows and
+relevant to Tanner's Law,''
+\textit{Applied Mathematics Letters},
+vol.~10, no.~3, pp.~63--68, 1997.
+
+\bibitem{OronDavisBankoff1997}
+A.\ Oron, S.\,H.\ Davis, and S.\,G.\ Bankoff,
+``Long-scale evolution of thin liquid films,''
+\textit{Reviews of Modern Physics},
+vol.~69, no.~3, pp.~931--980, 1997.
+
+\bibitem{Myers1998}
+T.\,G.\ Myers,
+``Thin films with high surface tension,''
+\textit{SIAM Review},
+vol.~40, no.~3, pp.~441--462, 1998.
+
+\bibitem{Bertozzi1998}
+A.\,L.\ Bertozzi,
+``The mathematics of moving contact lines in thin liquid films,''
+\textit{Notices of the American Mathematical Society},
+vol.~45, no.~6, pp.~689--697, 1998.
+
+\bibitem{EggersStone2004}
+J.\ Eggers and H.\,A.\ Stone,
+``Characteristic lengths at moving contact lines for a perfectly wetting
+fluid: the influence of speed on the dynamic contact angle,''
+\textit{Journal of Fluid Mechanics},
+vol.~505, pp.~309--321, 2004.
+
+\bibitem{Bonn2009}
+D.\ Bonn, J.\ Eggers, J.\ Indekeu, J.\ Meunier, and E.\ Rolley,
+``Wetting and spreading,''
+\textit{Reviews of Modern Physics},
+vol.~81, no.~2, pp.~739--805, 2009.
+
+\bibitem{CrasterMatar2009}
+R.\,V.\ Craster and O.\,K.\ Matar,
+``Dynamics and stability of thin liquid films,''
+\textit{Reviews of Modern Physics},
+vol.~81, no.~3, pp.~1131--1198, 2009.
+
+\bibitem{GiacomelliGnannOtto2016}
+L.\ Giacomelli, M.\,V.\ Gnann, and F.\ Otto,
+``Rigorous asymptotics of traveling-wave solutions to the thin-film
+equation and Tanner's law,''
+\textit{Nonlinearity},
+vol.~29, no.~9, p.~2497, 2016.
+
+\bibitem{DelgadinoMellet2021}
+M.\,G.\ Delgadino and A.\ Mellet,
+``On the relationship between the thin film equation and Tanner's law,''
+\textit{Communications on Pure and Applied Mathematics},
+vol.~74, no.~3, 2021.
+
+\bibitem{PolyaninZaitsev2003}
+A.\,D.\ Polyanin and V.\,F.\ Zaitsev,
+\textit{Handbook of Exact Solutions for Ordinary Differential Equations},
+2nd edition, CRC Press, 2003.
+
+\end{thebibliography}
+
+\end{document}
