@@ -1,0 +1,332 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!70!black,
+  citecolor=blue!70!black,
+  urlcolor=blue!60!black
+}
+
+\pagestyle{fancy}
+\fancyhead[L]{\small\textit{One-Shotting RH}}
+\fancyhead[R]{\small\textit{Curiosities}}
+\fancyfoot[C]{\thepage}
+
+\title{\vspace{-1cm}\textbf{What Happens If You One-Shot a Proof\\
+of the Riemann Hypothesis?}\\[8pt]
+\large A practical guide to the aftermath}
+\author{}
+\date{March 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{quote}
+\small\textit{Suppose, hypothetically, that you sit down one evening and
+produce a correct proof of the Riemann Hypothesis. What actually happens
+next?}
+\end{quote}
+
+\section{Hour zero: You have a manuscript}
+
+Let's say you have a \LaTeX{} document, 40 pages, containing what you
+believe is a correct proof that all non-trivial zeros of the Riemann zeta
+function $\zeta(s)$ have real part $\tfrac{1}{2}$. You've checked it three
+times. It looks right to you.
+
+You are now in possession of the most valuable unpublished mathematical
+manuscript on Earth. What you do next matters enormously and will determine
+whether you are treated as a genius, a crank, or---most likely---something
+confusing in between.
+
+\section{What NOT to do}
+
+\begin{enumerate}
+\item \textbf{Do not post it to Twitter/X.} You will be ratio'd by people
+who think they disproved it in five minutes using freshman calculus.
+
+\item \textbf{Do not email it to Terry Tao at 2am with the subject line
+``PROOF OF RH --- PLEASE READ.''} He gets these weekly. It will go into a
+folder. The folder is large.
+
+\item \textbf{Do not hold a press conference.} The press will report that
+``a mathematician claims to have solved a famous problem.'' Then, when the
+verification takes two years, they will report that ``the proof has been
+questioned.'' Then they will forget about it.
+
+\item \textbf{Do not post it only on viXra.} This is the mathematical
+equivalent of writing your proof in crayon on a napkin.
+
+\item \textbf{Do not compare yourself to Ramanujan, Grothendieck, or
+Galois.} Not even in private. Especially not in the introduction of your
+paper.
+\end{enumerate}
+
+\section{What to do}
+
+\subsection*{Step 1: Tell one or two people you trust}
+
+Ideally, these are professional number theorists or complex analysts at
+reputable institutions who you know personally. Not ``know'' in the sense
+of ``follow on social media.'' Know in the sense of ``have had dinner
+with'' or ``were their PhD student.'' Give them the manuscript, ask them
+to read it, and wait. This is the hardest step because waiting is
+unbearable when you think you've proved RH.
+
+If you are not yourself a professional mathematician, this step is much
+harder. The probability that a stranger's unsolicited RH proof is correct
+is, historically, zero.\footnote{This is not literally zero. It is
+experimentally indistinguishable from zero.} Professional mathematicians
+know this, and they have finite time. You will need to find someone willing
+to invest significant effort on long odds.
+
+\subsection*{Step 2: Post to the arXiv}
+
+The arXiv (\texttt{arxiv.org}) is the standard preprint server for
+mathematics and physics. Posting here establishes priority (the timestamp
+is public and tamper-proof) and makes the manuscript available for scrutiny
+by the entire mathematical community simultaneously. It also signals a
+minimum level of seriousness---arXiv submissions require either an
+institutional affiliation or an endorsement from an existing author.
+
+You want the \texttt{math.NT} (Number Theory) category, with
+cross-listing to \texttt{math.CV} (Complex Variables) and possibly
+\texttt{math.SP} (Spectral Theory), depending on your approach.
+
+\subsection*{Step 3: Wait}
+
+This is the period in which the world's number theorists descend on your
+manuscript like a school of piranhas on a cow that has fallen into the
+Amazon. Every line will be scrutinised. Every lemma will be independently
+verified. Every ``it is easy to see that'' will be checked by someone for
+whom it is not easy to see.
+
+This process takes \emph{months to years}. Andrew Wiles announced his
+proof of Fermat's Last Theorem in June 1993. A gap was found in August
+1993. The corrected proof (with Richard Taylor) was completed in September
+1994 and published in 1995. Grigori Perelman posted his proof of the
+Poincar\'e conjecture in November 2002; full verification took until 2006.
+
+\section{The verification gauntlet}
+
+Your proof will face several levels of scrutiny:
+
+\subsection*{Level 1: The first readers (days to weeks)}
+
+Within days of an arXiv posting, several experts will skim the paper for
+the overall strategy. They are looking for:
+\begin{itemize}[nosep]
+\item Does the approach make sense at a high level?
+\item Does it use known techniques, or does it introduce new machinery?
+\item Are there obvious errors in the first few pages?
+\item Does the author appear to understand the relevant literature?
+\end{itemize}
+
+Most incorrect RH proofs are identified at this stage. The failure modes
+are well-catalogued: sign errors in analytic continuation, circular
+reasoning involving the prime number theorem, unjustified interchange of
+limits, and the ever-popular ``it follows trivially that\ldots'' covering
+a gap the size of the English Channel.
+
+\subsection*{Level 2: Serious reading (weeks to months)}
+
+If the paper survives Level 1, small groups of experts will begin detailed
+line-by-line verification. This is where Wiles's original proof stumbled
+(Katz and Ribet found the gap in the Euler system argument). Seminars will
+be organised at major departments. Someone will start a study group at
+Bonn. Another at Princeton. Possibly a third in Paris, if the French can
+forgive you for proving it in English.
+
+\subsection*{Level 3: Formal refereeing (months to years)}
+
+Simultaneously, you will submit to a journal. For a result of this
+magnitude, the only appropriate venues are:
+\begin{itemize}[nosep]
+\item \textit{Annals of Mathematics} (Princeton)
+\item \textit{Inventiones Mathematicae} (Springer)
+\item \textit{Journal of the AMS}
+\item \textit{Acta Mathematica}
+\end{itemize}
+
+The refereeing process for a claimed RH proof would be extraordinary. The
+journal would likely appoint multiple referees (perhaps 3--5) and give them
+a year or more. Every detail would be checked.
+
+\subsection*{Level 4 (optional but increasingly relevant): Formal
+verification}
+
+It is not inconceivable that, in 2026 and beyond, someone would attempt to
+formalise the proof in Lean or another proof assistant. For a 40-page
+analytic number theory proof, this would be a multi-year project in itself
+(Lean's complex analysis library is much less developed than its algebra).
+But the demand would be there, and the prestige of a machine-checked RH
+proof would be enormous.
+
+\section{The Clay Millennium Prize}
+
+The Riemann Hypothesis is one of the seven Clay Millennium Prize
+Problems, each carrying a prize of \textbf{US\$1,000,000}. However, the
+rules\footnote{\url{https://www.claymath.org/millennium-prize-problems/}}
+are specific:
+
+\begin{enumerate}
+\item The solution must be \textbf{published in a refereed mathematics
+journal of worldwide repute}.
+\item A \textbf{two-year waiting period} begins from the date of
+publication (not the arXiv posting, not the announcement---the actual
+journal publication).
+\item After two years, the Clay Mathematics Institute's Scientific
+Advisory Board evaluates the proof and the community's acceptance of it.
+\item The Board makes a recommendation. The CMI Board of Directors makes
+the final award decision.
+\end{enumerate}
+
+In practice, the timeline from proof to prize money is a minimum of
+\textbf{3--5 years}. Perelman was offered the Millennium Prize for the
+Poincar\'e conjecture in 2010, eight years after his arXiv posting. (He
+declined it, because he is Perelman.)
+
+Also note: the prize is US\$1{,}000{,}000 before tax. After US
+withholding tax (if applicable), you might see around \$600{,}000--700{,}000.
+This is less than a senior software engineer at a FAANG company earns in
+two years. Mathematics does not pay well.
+
+\section{What changes in mathematics if RH is true?}
+
+A proof of RH would have enormous consequences, because an extraordinary
+number of results in analytic number theory are currently conditional on
+it. These would all become unconditional theorems:
+
+\subsection*{Prime distribution}
+
+\begin{itemize}[nosep]
+\item The prime-counting function $\pi(x)$ satisfies the best-possible
+error bound: $|\pi(x) - \mathrm{Li}(x)| = O(\sqrt{x}\,\log x)$.
+\item The gaps between consecutive primes satisfy
+$p_{n+1} - p_n = O(\sqrt{p_n}\,\log p_n)$.
+\item The Lindelöf hypothesis (on the growth of $\zeta$ on the critical
+line) would follow, or at least become much more approachable.
+\end{itemize}
+
+\subsection*{The explicit formula}
+
+The explicit formula relating the distribution of primes to the zeros of
+$\zeta(s)$ becomes fully controlled. Every result in analytic number
+theory that says ``assuming RH, we have\ldots'' becomes an unconditional
+theorem. There are \emph{thousands} of such results.
+
+\subsection*{Other $L$-functions}
+
+A proof of RH for $\zeta(s)$ would enormously increase confidence in the
+\textbf{Generalised Riemann Hypothesis} (GRH) for Dirichlet $L$-functions
+and more general automorphic $L$-functions. It would not prove GRH, but it
+would make every conditional-on-GRH result feel much less hypothetical.
+
+\subsection*{Cryptography (sort of)}
+
+Contrary to popular press breathlessness: \textbf{a proof of RH would not
+break RSA or modern cryptography.} RSA's security depends on the practical
+difficulty of factoring large integers, which RH does not help with
+directly. Some algorithms have RH-conditional bounds, but the practical
+impact would be negligible. If you are a journalist reading this, please
+stop writing headlines that say otherwise.
+
+\section{What changes in mathematics if RH is false?}
+
+This would be far more dramatic, and far more unsettling.
+
+If someone found a zero of $\zeta(s)$ off the critical line, the
+consequences would be seismic:
+
+\begin{itemize}[nosep]
+\item Thousands of conditional results would be invalidated.
+\item Our understanding of prime distribution would need fundamental
+revision.
+\item The philosophy of ``the primes behave as randomly as possible'' would
+need serious re-examination.
+\item It would strongly suggest that the Langlands program's expectations
+about $L$-functions might also fail in unexpected ways.
+\end{itemize}
+
+However, computations have verified RH for the first $10^{13}$ zeros (as
+of recent computations by David Platt and others). A counterexample, if it
+exists, is hiding very far up the critical strip.
+
+\section{Historical precedents}
+
+\begin{center}
+\small
+\begin{tabular}{p{2.5cm}p{3cm}p{2cm}p{4.5cm}}
+\toprule
+\textbf{Result} & \textbf{Who} & \textbf{When} & \textbf{What happened} \\
+\midrule
+Fermat's Last Theorem & Wiles (+ Taylor) & 1993--95 & Gap found; fixed in 14 months. Published 1995. \\[4pt]
+Poincar\'e conjecture & Perelman & 2002--03 & Verified by 2006. Prize offered 2010. Declined. \\[4pt]
+ABC conjecture & Mochizuki & 2012 & \emph{Still disputed in 2026.} Published in PRIMS 2021 (journal he edits). Not accepted by much of the community. \\[4pt]
+Classification of finite simple groups & Many & 1955--2004 & Announced 1983. Last gap filled 2004. Full published proof: $\sim$15{,}000 pages. \\[4pt]
+Kepler conjecture & Hales & 1998 & Referees 99\% certain. Formally verified in Lean (2017). \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The Mochizuki case is the cautionary tale. His claimed proof of the ABC
+conjecture has been available since 2012. Despite multiple conferences and
+study groups, a substantial portion of the number theory community
+(including Peter Scholze and Jakob Stix, who identified what they consider
+a fundamental gap) does not accept it. The proof was published in 2021
+in PRIMS, a journal where Mochizuki is editor-in-chief. Mathematics does
+not have a mechanism for resolving such disputes other than ``wait for the
+community to converge,'' and in this case, convergence has not occurred.
+
+The lesson: a correct proof is not enough. The proof must also be
+\emph{understood} by the community. A proof that is correct but
+incomprehensible is, socially, not much better than no proof at all.
+
+\section{Could an LLM do this?}
+
+Let's be honest for a moment.
+
+\textbf{No.}
+
+Current LLMs (as of 2026) can do many impressive things with mathematics:
+translate notation, suggest proof strategies, verify routine computations,
+and generate plausible-looking arguments. What they cannot do is
+\emph{have a genuinely new mathematical idea}.
+
+A proof of RH would almost certainly require a fundamentally new idea---a
+new connection between objects, a new construction, a new way of seeing the
+problem that no one has seen before. This is the thing that mathematics is
+\emph about. Hilbert called it ``the art of giving the same name to
+different things.'' Grothendieck built entirely new categories of thought
+to make hard problems dissolve into natural ones. These acts of creative
+synthesis are not yet within the reach of any AI system.
+
+What an LLM \emph{could} plausibly do is assist with a proof: checking
+intermediate steps, searching the literature for relevant lemmas, verifying
+that analytic estimates are correct, translating between frameworks, and
+drafting the write-up. The proof would still need to come from a human
+mind---or, possibly, from some future AI that is qualitatively different
+from what exists today.
+
+But if you \emph{have} proved RH and you're reading this? Post it to the
+arXiv. Tell a friend. Wait. And for the love of Riemann, proofread it one
+more time before you upload.
+
+\vfill
+
+\noindent\rule{\textwidth}{0.4pt}
+
+\small\noindent\textit{No Riemann Hypotheses were harmed in the production
+of this document. All zeros of $\zeta(s)$ encountered during research
+remained firmly on the critical line.}
+
+\end{document}
