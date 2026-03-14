@@ -1,0 +1,403 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!70!black,
+  citecolor=blue!70!black,
+  urlcolor=blue!60!black
+}
+
+\pagestyle{fancy}
+\fancyhead[L]{\small\textit{The Voynich Manuscript}}
+\fancyhead[R]{\small\textit{Curiosities}}
+\fancyfoot[C]{\thepage}
+
+\title{\vspace{-1cm}\textbf{The Voynich Manuscript:\\
+Hoax, Cipher, or Something Else?}\\[8pt]
+\large What the absence of corrections tells you,\\
+and where the debate stands in 2026}
+\author{}
+\date{March 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{quote}
+\small\textit{I once showed the Voynich Manuscript to an expert in
+baroque manuscripts. Their immediate reaction---before any analysis of
+the script, the language, or the illustrations---was: ``It must be a
+hoax. There are no errors.'' In any genuine manuscript of this length,
+there are always corrections, scratchouts, erasures. This one is too
+clean.}
+\end{quote}
+
+\section{The observation}
+
+The Voynich Manuscript (Beinecke MS~408, Yale University) is
+approximately 240 pages of text in an unknown script, accompanied by
+illustrations of plants, astronomical diagrams, naked women in pools of
+green liquid, and various other things that have defied interpretation
+since the manuscript resurfaced in 1912.
+
+The text flows with remarkable consistency across hundreds of pages.
+There are almost no corrections, scratchouts, or erasures visible. In a
+genuine medieval manuscript of this length, produced by a scribe copying
+from an exemplar, you would expect dozens to hundreds of visible
+corrections: scraped-away erasures, expunctuated words (dots placed
+beneath errors), interlinear additions, marginal insertions, carets.
+These are routine features of manuscript production. Their near-total
+absence in the Voynich is, by medieval standards, genuinely anomalous.
+
+This observation---which takes a manuscript expert about three seconds
+to make---cuts through the vast literature of codebreaking attempts and
+linguistic theories with an elegance that the codebreakers rarely
+appreciate.
+
+\section{The manuscript: Physical facts}
+
+Before getting into the debate, here is what is \emph{known} from
+physical analysis:
+
+\begin{itemize}[nosep]
+\item \textbf{Carbon-14 dating} (University of Arizona, 2009): Samples
+from four vellum pages date to \textbf{1404--1438} (95\% confidence).
+The parchment is genuinely early 15th century.
+\item \textbf{Ink}: Iron gall ink (brownish-black), standard in European
+manuscripts from the 12th century onward. Period-appropriate.
+\item \textbf{Pigments}: All paints and pigments are consistent with
+materials available in the early 15th century.
+\item \textbf{Vellum}: Calfskin, confirmed by amino acid sequencing
+(University of Manchester).
+\item \textbf{Scribes}: At least two scribal hands (Prescott Currier's
+``Language A'' and ``Language B''), possibly five (Lisa Fagin Davis's
+recent codicological analysis).
+\end{itemize}
+
+The carbon dating rules out modern forgery and makes Elizabethan-era
+hoaxers (John Dee, Edward Kelley) implausible---they would have needed
+150-year-old blank vellum.  However, the dating applies to the
+\emph{vellum}, not the \emph{ink}. The writing could theoretically have
+been added later to old parchment, though this would be an unusual and
+elaborate deception.
+
+\subsection*{Provenance}
+
+\begin{center}
+\small
+\begin{tabular}{lp{9.5cm}}
+\toprule
+\textbf{Date} & \textbf{Location / Owner} \\
+\midrule
+c.\,1404--1438 & Vellum produced (carbon-14) \\
+c.\,1404--1580s & Unknown (150-year gap) \\
+c.\,1599 & Possibly sold to Emperor Rudolf II for 600 ducats \\
+early 1600s & Jacobus Horcicky de Tepenecz (faded signature on f1r,
+confirmed by 2024 multispectral imaging) \\
+by 1639 & Georg Baresch, Prague alchemist (earliest confirmed mention) \\
+c.\,1665 & Johannes Marcus Marci sends it to Athanasius Kircher in Rome \\
+1680--1912 & Jesuit collections, Villa Mondragone, near Frascati \\
+1912 & Wilfrid Voynich purchases it \\
+1969--present & Yale University, Beinecke Library (MS~408) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{The case for hoax}
+
+\subsection*{The ``no corrections'' argument}
+
+As noted above, the near-absence of scribal corrections across 240 pages
+is anomalous. In medieval scriptoria, corrections were routine and
+expected. A professional scribe copying a work of this length would
+produce visible corrections on nearly every page. The Voynich has almost
+none.
+
+\textbf{Interpretation}: If the scribe was producing text
+\emph{mechanically}---via a grille, a table, or a self-citation
+algorithm---there was nothing meaningful to get wrong. No meaning, no
+errors.
+
+However, high-resolution imaging has revealed \emph{a small number} of
+minor emendations. These few corrections are awkward for the hoax
+hypothesis: a hoaxer generating gibberish would have no reason to
+correct anything. The corrections suggest someone who cared about
+accuracy, which implies meaning.
+
+\subsection*{Gordon Rugg and the Cardan grille (2003--2004)}
+
+Gordon Rugg of Keele University demonstrated that a \textbf{Cardan
+grille}---a card with holes slid over a table of syllable
+fragments---could generate text with language-like statistical
+properties. He estimated the entire manuscript could be produced in
+approximately \textbf{ten weeks}. Published in \textit{Cryptologia}
+(2004), featured in \textit{Nature} (2003).
+
+\textbf{Chronological problem}: Girolamo Cardano described the grille in
+\textit{De Subtilitate} (1550), over a century after the vellum was
+produced. A similar device could have been independently invented
+earlier, but there is no documentary evidence.
+
+\subsection*{Andreas Schinner (2007)}
+
+Schinner published a statistical analysis in \textit{Cryptologia} showing
+that the text's properties were ``more consistent with meaningless
+gibberish produced using a quasi-stochastic method'' than with Latin or
+medieval German.
+
+\subsection*{Timm and Schinner: Self-citation (2019)}
+
+The most elegant hoax mechanism. Torsten Timm and Schinner proposed
+(\textit{Cryptologia}, 2019) that the scribe simply \textbf{copied and
+modified words from earlier in the same manuscript}. No tools needed at
+all---just look at what you wrote a few lines ago and vary it slightly.
+This produces:
+\begin{itemize}[nosep]
+\item Local coherence (nearby words are similar)
+\item Long-range statistical regularity
+\item Zipf's law compliance
+\item Text that ``looks like language'' without encoding any meaning
+\end{itemize}
+
+This method is devastatingly simple and could have been executed by
+anyone with a pen and patience.
+
+\section{The case for genuine text}
+
+\subsection*{Statistical evidence}
+
+The text has properties that are difficult (though not impossible) to
+produce by mechanical means:
+
+\begin{itemize}
+\item \textbf{Zipf's law}: Word frequencies follow the classic
+inverse-frequency-rank distribution characteristic of natural languages
+(Landini).
+\item \textbf{Semantic networks}: Montemurro and Zanette
+(\textit{PLOS ONE}, 2013) found ``complex organization in the
+distribution of words compatible with real language sequences'' and
+extracted significant semantic word-networks. They argued this structure
+would be very unlikely to have been intentionally incorporated into a
+hoax.
+\item \textbf{Complex network analysis}: Amancio \textit{et al.}
+(\textit{PLOS ONE}, 2013) found that in 90\% of statistical tests,
+Voynich text behaved like known books, not random text.
+\end{itemize}
+
+However, there is a persistent anomaly:
+
+\begin{itemize}
+\item \textbf{Character-level entropy}: Natural languages typically have
+second-order character entropy $h_2$ between 3 and 4. Voynichese has
+$h_2 \approx 2.0$---much more predictable at the character level than
+alphabetic languages, though comparable to Hawaiian ($\sim$2.45). This
+creates a paradox: character-level statistics are anomalous, but
+word-level statistics look linguistic.
+\end{itemize}
+
+\subsection*{The Naibbe cipher (Greshko, 2025)}
+
+The most significant recent development. Michael Greshko published in
+\textit{Cryptologia} (November 2025) a \textbf{verbose homophonic
+substitution cipher} that:
+
+\begin{itemize}[nosep]
+\item Uses \textbf{playing cards} (52-card or 78-card tarot decks) and
+\textbf{dice}---available in the Alpine region c.\,1400
+\item Breaks Latin or Italian plaintext into single and double letter
+chunks (randomised by dice rolls)
+\item Substitutes via structured tables (selected by card draws)
+\item Produces ciphertext replicating many key Voynich statistical
+properties simultaneously
+\end{itemize}
+
+This does \emph{not} decode the manuscript, but it demonstrates that a
+\textbf{hand-implementable 15th-century cipher could produce the
+observed statistical signature} when encrypting a meaningful Latin or
+Italian plaintext. Experts welcomed it as ``a useful benchmark, not a
+definitive answer.''
+
+\subsection*{The gynecological content theory (Brewer \& Lewis, 2024)}
+
+Keagan Brewer and Michelle Lewis (Macquarie University) published in
+\textit{Social History of Medicine} (2024) an argument that sections of
+the manuscript depict gynecological and reproductive content. They
+identified parallels with \textbf{Johannes Hartlieb} ($\sim$1400--1468),
+a Bavarian physician who advocated using ciphers to obscure
+contraceptive and abortifacient knowledge from religious authorities.
+
+This provides a plausible \emph{motive for encryption}: the content was
+dangerous. If the text describes women's reproductive medicine, herbal
+contraception, or similar topics, encipherment was not paranoia but
+self-preservation.
+
+\subsection*{Proposed natural languages}
+
+\begin{center}
+\small
+\begin{tabular}{llll}
+\toprule
+\textbf{Language} & \textbf{Proponent} & \textbf{Year} & \textbf{Status} \\
+\midrule
+Hebrew & Hauer \& Kondrak & 2018 & AI 97\% confident; unverified \\
+Old Turkish & Ahmet Ardic & 2018--25 & Davis cautiously positive; unverified \\
+Nahuatl & Tucker \& Talbert & 2014 & Rejected by Nahuatl specialists \\
+Proto-Romance & Gerard Cheshire & 2019 & Debunked immediately (see below) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{The Cheshire debacle (2019)}
+
+Gerard Cheshire (Bristol) claimed the manuscript was in a
+``calligraphic proto-Romance language.'' Lisa Fagin Davis, Executive
+Director of the Medieval Academy of America, responded:
+\textbf{``Proto-Romance language is not a thing.''} She elaborated that
+his methodology was ``flawed in so many respects.'' The University of
+Bristol retracted its press release. The episode illustrates the hazard
+of Voynich studies: the manuscript attracts confident claims inversely
+proportional to the claimant's expertise.
+
+\section{Recent discoveries (2024--2025)}
+
+\subsection*{Multispectral imaging (September 2024)}
+
+Yale released multispectral scans (taken a decade earlier) of ten pages.
+Revelations included:
+
+\begin{itemize}[nosep]
+\item \textbf{Three columns on folio 1r}: a Roman alphabet (a--z), a
+series of Voynich characters, and another Roman alphabet offset by one
+letter. This is an \emph{early decryption attempt}, attributed by Davis
+to Johannes Marcus Marci (c.\,1640s--1660s). Someone was trying to
+crack the code nearly 400 years ago.
+\item Confirmation of the Tepenecz inscription via MSI.
+\item Evidence that Voynich himself used a sulphur-based reagent to
+reveal faded notes.
+\end{itemize}
+
+\subsection*{Lisa Fagin Davis's codicological work (2022--2025)}
+
+Davis, the foremost codicological authority on the manuscript, has:
+\begin{itemize}[nosep]
+\item Identified \textbf{five scribal hands} (up from Currier's two)
+\item Proposed the ``singulion hypothesis'': the manuscript may have
+originally consisted of individual bifolia, not nested quire gatherings
+\item Used X-ray fluorescence to distinguish different inks
+\item Analysed waterstain patterns to reconstruct original page ordering,
+suggesting the manuscript was \textbf{disassembled after a water spill
+and reassembled with pages misordered}
+\end{itemize}
+
+These findings paint a picture of a physically complex, authentically
+medieval object---not the kind of thing a casual hoaxer would produce.
+
+\section{Where the debate stands in 2026}
+
+\textbf{There is no consensus.} The manuscript remains undeciphered, and
+no proposed solution has been independently verified.
+
+\subsection*{What is broadly accepted}
+
+\begin{itemize}[nosep]
+\item The vellum is genuinely early 15th century
+\item The inks and pigments are period-appropriate
+\item It is \emph{not} a modern forgery
+\item Multiple scribes contributed
+\item The text has statistical properties overlapping with natural
+languages, though with anomalies
+\item No simple substitution cipher can account for the text
+\end{itemize}
+
+\subsection*{The competing positions}
+
+\begin{center}
+\small
+\begin{tabular}{p{3.5cm}p{3cm}p{6cm}}
+\toprule
+\textbf{Position} & \textbf{Proponents} & \textbf{Strength} \\
+\midrule
+Genuine cipher of Latin/Italian & Greshko (2025) &
+Demonstrated plausibility; no actual decryption \\[4pt]
+Genuine natural language & Ardic (Turkish), Hauer \& Kondrak (Hebrew) &
+Suggestive pattern matches; none independently verified \\[4pt]
+Meaningless hoax & Rugg, Schinner, Timm &
+Demonstrated plausibility; struggles to explain corrections and
+semantic networks \\[4pt]
+Meaningful but currently undecipherable & Davis, Zandbergen &
+Physical evidence favours genuine medieval artefact; text opaque \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{The trend}
+
+The weight of evidence has shifted somewhat \textbf{away from the pure
+hoax hypothesis} in recent years, primarily due to:
+
+\begin{enumerate}[nosep]
+\item Montemurro and Zanette's finding of genuine semantic structure
+(difficult to produce mechanically)
+\item Davis's codicological work showing complex, authentically medieval
+physical characteristics
+\item Brewer and Lewis's gynecological interpretation providing a
+plausible motive for encryption
+\item Greshko's Naibbe cipher showing that meaningful encipherment
+\emph{could} produce the observed statistics
+\end{enumerate}
+
+However, the Timm--Schinner self-citation model remains viable, and
+Ren\'e Zandbergen---perhaps the single most knowledgeable living expert
+on the manuscript---maintains that he is still unsure whether the text
+has meaning.
+
+\section{Your expert's instinct}
+
+The baroque manuscript expert who said ``there are no errors, so it must
+be a hoax'' was making an argument that the codebreakers, linguists, and
+AI researchers rarely engage with directly. It is a \emph{codicological}
+argument, not a cryptographic one: it concerns the physical act of
+writing, not the content of what was written.
+
+The argument is genuinely strong. A 240-page manuscript with almost no
+corrections is unusual by any standard. It is most naturally explained
+by one of two scenarios:
+
+\begin{enumerate}
+\item The scribe was producing text mechanically (hoax).
+\item The scribe was producing a clean copy of an already-corrected
+exemplar, or was writing fluently in a system they had deeply
+internalised (genuine, but the original with all its crossings-out is
+lost).
+\end{enumerate}
+
+The small number of corrections visible in high-resolution scans
+slightly favours scenario~2 over scenario~1: a hoaxer has no reason to
+correct gibberish. But ``slightly favours'' is not ``proves.''
+
+What is certain is that your expert identified the most telling physical
+anomaly of the manuscript faster than most of the people who have spent
+decades trying to decode it. Sometimes the simplest observation is the
+deepest one.
+
+\vfill
+
+\noindent\rule{\textwidth}{0.4pt}
+
+\small\noindent\textit{The Voynich Manuscript is freely viewable in
+high resolution at the Beinecke Rare Book \& Manuscript Library digital
+collections:
+\url{https://beinecke.library.yale.edu/collections/highlights/voynich-manuscript}.
+Ren\'e Zandbergen maintains the most comprehensive scholarly resource at
+\url{https://voynich.nu/}.}
+
+\end{document}
